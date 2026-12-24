@@ -126,6 +126,25 @@ describe DataMigrate::Tasks::DataMigrateTasks do
         .and match(/down    schema  20131111111111  Late migration/)).to_stdout
     end
 
+    context "with an absolute data migrations path" do
+      before do
+        DataMigrate::Tasks::DataMigrateTasks.instance_variable_set(:@migrations_paths, nil)
+        DataMigrate.configure do |config|
+          config.data_migrations_path = [File.expand_path("spec/db/data")]
+        end
+      end
+
+      after do
+        DataMigrate::Tasks::DataMigrateTasks.instance_variable_set(:@migrations_paths, nil)
+      end
+
+      it "should display data migrations from the absolute path" do
+        expect {
+          DataMigrate::Tasks::DataMigrateTasks.status_with_schema
+        }.to output(match(/up      data   20091231235959  Some name/)).to_stdout
+      end
+    end
+
     context "with migrations in subdirectories" do
       let(:archive_dir) { "spec/db/data/archive" }
       let(:archived_schema_dir) { "spec/db/migrate/archived" }
