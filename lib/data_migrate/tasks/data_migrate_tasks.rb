@@ -52,7 +52,7 @@ module DataMigrate
         file_list = []
 
         migrations_paths.each do |path|
-          Dir.glob(File.join(Rails.root, path, "**", "*.rb")).each do |file_path|
+          Dir.glob(File.join(File.expand_path(path.to_s, Rails.root), "**", "*.rb")).each do |file_path|
             # only files matching "20091231235959_some_name.rb" pattern
             if match_data = /(\d{14})_(.+)\.rb/.match(File.basename(file_path))
               status = db_list_data.delete(match_data[1]) ? 'up' : 'down'
