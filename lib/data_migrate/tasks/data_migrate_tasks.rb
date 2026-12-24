@@ -83,10 +83,10 @@ module DataMigrate
           puts "#{file[0].center(8)} #{file[3].center(8)} #{file[1].ljust(14)}  #{file[2].humanize}"
         end
         db_list_schema.each do |version|
-          puts "#{'up'.center(8)}  #{version.ljust(14)}  *** NO SCHEMA FILE ***"
+          puts "#{'up'.center(8)} #{'schema'.center(8)} #{version.ljust(14)}  *** NO SCHEMA FILE ***"
         end
         db_list_data.each do |version|
-          puts "#{'up'.center(8)}  #{version.ljust(14)}  *** NO DATA FILE ***"
+          puts "#{'up'.center(8)} #{'data'.center(8)} #{version.ljust(14)}  *** NO DATA FILE ***"
         end
         puts
       end

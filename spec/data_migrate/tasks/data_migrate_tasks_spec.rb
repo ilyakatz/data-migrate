@@ -126,6 +126,16 @@ describe DataMigrate::Tasks::DataMigrateTasks do
         .and match(/down    schema  20131111111111  Late migration/)).to_stdout
     end
 
+    it "should display the type column for migrations without a file" do
+      ActiveRecord::Base.connection.execute("INSERT INTO data_migrations (version) VALUES ('20000101000000')")
+      ActiveRecord::Base.connection.execute("INSERT INTO schema_migrations (version) VALUES ('20000101000001')")
+
+      expect {
+        DataMigrate::Tasks::DataMigrateTasks.status_with_schema
+      }.to output(match(/   up     schema  20000101000001  \*\*\* NO SCHEMA FILE \*\*\*/)
+        .and match(/   up      data   20000101000000  \*\*\* NO DATA FILE \*\*\*/)).to_stdout
+    end
+
     context "with migrations in subdirectories" do
       let(:archive_dir) { "spec/db/data/archive" }
       let(:archived_schema_dir) { "spec/db/migrate/archived" }
