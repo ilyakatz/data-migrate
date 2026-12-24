@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    data_migrate (11.4.0)
+    data_migrate (11.5.0)
       activerecord (>= 7.0)
       railties (>= 7.0)
 
